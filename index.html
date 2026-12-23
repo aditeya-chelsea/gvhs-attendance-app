@@ -4,30 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#070B14" />
-  <title>Gyan Vikas Attendance Buddy — Official Android App</title>
+  <meta name="theme-color" content="#050811" />
+  <title>Gyan Vikas Attendance Buddy — Enterprise Release Portal | Midfield Mesh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070B14;
-      --surface: rgba(15, 23, 42, 0.72);
-      --surface-solid: #0F172A;
-      --surface-hover: rgba(30, 41, 59, 0.85);
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.24);
+      --bg: #050811;
+      --bg-elevated: #0B1120;
+      --panel: rgba(13, 20, 36, 0.72);
+      --panel-strong: rgba(15, 23, 42, 0.92);
+      --border: rgba(148, 163, 184, 0.13);
+      --border-hover: rgba(148, 163, 184, 0.28);
+      --border-accent: rgba(239, 68, 68, 0.35);
       --text: #F8FAFC;
-      --text-secondary: #94A3B8;
-      --text-muted: #64748B;
-      --accent: #DC2626;
-      --accent-glow: rgba(220, 38, 38, 0.28);
-      --accent-soft: rgba(220, 38, 38, 0.12);
+      --text-soft: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --crimson: #E11D48;
+      --crimson-dark: #9F1239;
+      --crimson-soft: rgba(225, 29, 72, 0.12);
+      --indigo: #6366F1;
+      --indigo-soft: rgba(99, 102, 241, 0.14);
       --emerald: #10B981;
       --emerald-soft: rgba(16, 185, 129, 0.12);
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 12px;
+      --amber: #F59E0B;
+      --radius-2xl: 24px;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --max-w: 1120px;
     }
 
     * {
@@ -39,379 +46,759 @@
 
     html {
       scroll-behavior: smooth;
+      background: var(--bg);
     }
 
     body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Enterprise Mesh Background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(900px circle at 15% -5%, rgba(99, 102, 241, 0.16), transparent 60%),
+        radial-gradient(750px circle at 85% 5%, rgba(225, 29, 72, 0.13), transparent 55%),
+        radial-gradient(700px circle at 50% 100%, rgba(15, 23, 42, 0.9), transparent 70%);
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
       background-image:
-        radial-gradient(600px circle at 50% -10%, rgba(30, 58, 138, 0.35), transparent 65%),
-        radial-gradient(450px circle at 85% 15%, rgba(185, 28, 28, 0.16), transparent 60%),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-        linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.18) 65%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.18) 65%, transparent 100%);
+      pointer-events: none;
     }
 
-    .wrap {
+    .container {
       width: 100%;
-      max-width: 720px;
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
-    /* Top Bar */
-    .topbar {
+    /* Top Announcement Ribbon */
+    .ribbon {
+      background: linear-gradient(90deg, rgba(159, 18, 57, 0.28) 0%, rgba(30, 27, 75, 0.5) 50%, rgba(15, 23, 42, 0.7) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-soft);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 20px 0;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ribbon-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #FDA4AF;
+      background: var(--crimson-soft);
+      border: 1px solid var(--border-accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ribbon a {
+      color: #FFFFFF;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      transition: opacity 0.15s ease;
+    }
+
+    .ribbon a:hover { opacity: 0.8; }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 8, 17, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
 
-    .brand-tag {
-      display: inline-flex;
+    .nav-inner {
+      height: 68px;
+      display: flex;
       align-items: center;
-      gap: 10px;
-      font-family: "Outfit", sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.4px;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
       color: var(--text);
     }
 
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #9F1239 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.25);
+      flex-shrink: 0;
     }
 
-    .version-chip {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--emerald);
-      background: var(--emerald-soft);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      padding: 5px 11px;
-      border-radius: 999px;
-      display: inline-flex;
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 14.5px;
+      letter-spacing: -0.2px;
+      display: flex;
       align-items: center;
       gap: 7px;
     }
 
-    .pulse-dot {
+    .brand-divider {
+      color: var(--text-dim);
+      font-weight: 400;
+    }
+
+    .brand-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: #6EE7B7;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--emerald);
-      animation: pulse 2s infinite;
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2.2s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 0.45; transform: scale(0.82); }
     }
 
-    /* Hero */
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: #050811;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.14s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    /* Hero Section */
     .hero {
-      padding: 52px 0 36px;
-      text-align: center;
-      animation: fadeUp 0.55s ease both;
+      padding: 72px 0 60px;
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
     }
 
-    .school-eyebrow {
-      display: inline-block;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-family: "JetBrains Mono", monospace;
       font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 1.2px;
+      font-weight: 500;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: #FCA5A5;
-      background: var(--accent-soft);
-      border: 1px solid rgba(220, 38, 38, 0.28);
-      padding: 6px 14px;
+      color: #A5B4FC;
+      background: var(--indigo-soft);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      padding: 6px 13px;
       border-radius: 999px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .hero h1 {
-      font-family: "Outfit", sans-serif;
-      font-size: clamp(32px, 7.5vw, 50px);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(34px, 5vw, 54px);
       font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -1.2px;
+      line-height: 1.07;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
       background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 16px;
     }
 
-    .hero p {
-      font-size: 15.5px;
-      color: var(--text-secondary);
-      max-width: 500px;
-      margin: 0 auto 30px;
+    .hero-lead {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 30px;
     }
 
-    /* Primary Download Card */
-    .download-card {
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl);
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      margin-bottom: 28px;
+    .hero-lead strong {
+      color: var(--text-soft);
+      font-weight: 600;
     }
 
-    .cta-group {
+    /* Download Action Cluster */
+    .cta-box {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       gap: 12px;
+      margin-bottom: 24px;
     }
 
-    .btn-primary {
-      display: flex;
+    .btn-download {
+      position: relative;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 11px;
-      width: 100%;
-      min-height: 56px;
-      padding: 16px 24px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+      min-height: 54px;
+      padding: 14px 26px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
       color: #FFFFFF;
-      font-family: "Outfit", sans-serif;
-      font-size: 17px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: 0.2px;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 12px 30px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      transition: transform 0.14s ease, filter 0.18s ease, box-shadow 0.18s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 12px 34px rgba(225, 29, 72, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
       cursor: pointer;
     }
 
-    .btn-primary:hover {
+    .btn-download:hover {
       filter: brightness(1.08);
-      box-shadow: 0 16px 36px rgba(220, 38, 38, 0.4);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(225, 29, 72, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
-    .btn-primary:active {
-      transform: scale(0.985);
-    }
+    .btn-download:active { transform: scale(0.985); }
 
-    .secondary-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .btn-secondary {
-      display: flex;
+    .btn-outline {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: #E2E8F0;
-      font-size: 13.5px;
+      gap: 9px;
+      min-height: 54px;
+      padding: 14px 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+      font-size: 14px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: var(--border-strong);
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 20px;
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
     }
 
-    .spec-item {
-      text-align: center;
-    }
-
-    .spec-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
+    .meta-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
       color: var(--text-muted);
-      margin-bottom: 3px;
     }
 
-    .spec-value {
+    .meta-chip code {
       font-family: "JetBrains Mono", monospace;
-      font-size: 13px;
-      font-weight: 600;
-      color: #E2E8F0;
+      font-size: 12px;
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
     }
 
-    /* Section Headings */
-    .section {
-      padding: 20px 0 32px;
+    /* Right Column: MNC Release Manifest Card */
+    .manifest-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(7, 11, 22, 0.94) 100%);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .section-header {
+    .manifest-header {
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.3);
+    }
+
+    .window-dots span:nth-child(1) { background: #EF4444; }
+    .window-dots span:nth-child(2) { background: #F59E0B; }
+    .window-dots span:nth-child(3) { background: #10B981; }
+
+    .manifest-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+    }
+
+    .manifest-body {
+      padding: 22px 22px 20px;
+    }
+
+    .release-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.22);
       margin-bottom: 18px;
     }
 
-    .section-kicker {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .section-title {
-      font-family: "Outfit", sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.4px;
-      color: var(--text);
-    }
-
-    /* Features Bento */
-    .bento {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .release-banner-left {
+      display: flex;
+      align-items: center;
       gap: 12px;
     }
 
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+    .shield-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34D399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .feature-card:hover {
-      border-color: var(--border-strong);
+    .release-banner h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ECFDF5;
+    }
+
+    .release-banner p {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: #6EE7B7;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .spec-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-table tr:last-child { border-bottom: none; }
+
+    .spec-table td {
+      padding: 10px 0;
+      font-size: 12.5px;
+    }
+
+    .spec-table td:first-child {
+      color: var(--text-muted);
+    }
+
+    .spec-table td:last-child {
+      text-align: right;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .manifest-footer {
+      padding: 14px 22px;
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .cdn-tag {
+      color: #93C5FD;
+    }
+
+    /* Trust / Compliance Bar */
+    .trust-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.55);
+      padding: 24px 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .trust-metric {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+
+    .trust-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Generic Section Layout */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 38px;
+    }
+
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #FDA4AF;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* Enterprise Capabilities Grid */
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .cap-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .cap-card:hover {
+      border-color: var(--border-hover);
+      background: rgba(18, 27, 48, 0.85);
       transform: translateY(-2px);
     }
 
-    .icon-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
+    .cap-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-hover);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #F8FAFC;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
-    .feature-card h3 {
-      font-family: "Outfit", sans-serif;
-      font-size: 15.5px;
+    .cap-card h3 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 8px;
       color: var(--text);
     }
 
-    .feature-card p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.5;
+    .cap-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.58;
     }
 
-    /* Install Steps */
-    .steps-list {
+    /* Interactive Changelog Section */
+    .changelog-shell {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+    }
+
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: rgba(5, 8, 17, 0.7);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 26px 24px;
+    }
+
+    .tab-panel.active { display: block; }
+
+    .release-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .release-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(5, 8, 17, 0.45);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-soft);
+    }
+
+    .tag-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .tag-new { background: var(--emerald-soft); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.25); }
+    .tag-sec { background: var(--crimson-soft); color: #FDA4AF; border: 1px solid var(--border-accent); }
+    .tag-core { background: var(--indigo-soft); color: #A5B4FC; border: 1px solid rgba(99, 102, 241, 0.28); }
+
+    /* Deployment Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .step-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-    }
-
-    .step-num {
-      flex-shrink: 0;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(220, 38, 38, 0.3);
-      color: #FCA5A5;
+    .step-index {
       font-family: "JetBrains Mono", monospace;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      color: #FDA4AF;
+      background: var(--crimson-soft);
+      border: 1px solid var(--border-accent);
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 8px;
     }
 
-    .step-body h3 {
-      font-size: 15px;
+    .step-card h3 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15.5px;
       font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
     }
 
-    .step-body p {
+    .step-card p {
       font-size: 13.5px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
     }
 
-    .step-body strong {
-      color: #F1F5F9;
-      font-weight: 600;
-    }
+    .step-card strong { color: var(--text); font-weight: 600; }
 
     /* FAQ Accordion */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
     }
 
     details {
-      background: var(--surface);
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 15px 18px;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
       transition: border-color 0.2s ease;
     }
 
-    details[open] {
-      border-color: var(--border-strong);
-    }
+    details[open] { border-color: var(--border-hover); }
 
     summary {
       list-style: none;
@@ -419,80 +806,118 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       font-size: 14.5px;
       font-weight: 600;
       color: var(--text);
     }
 
-    summary::-webkit-details-marker {
-      display: none;
-    }
+    summary::-webkit-details-marker { display: none; }
 
     summary::after {
       content: "+";
       font-family: "JetBrains Mono", monospace;
       font-size: 18px;
       color: var(--text-muted);
-      transition: transform 0.2s ease;
     }
 
     details[open] summary::after {
       content: "−";
-      color: #FCA5A5;
+      color: #FDA4AF;
     }
 
     details p {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
       font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 16px;
-      padding: 28px 0 44px;
-      border-top: 1px solid var(--border);
-      text-align: center;
       color: var(--text-muted);
+    }
+
+    /* Enterprise Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(5, 8, 17, 0.9);
+      padding: 52px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-col h4 {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .footer-col p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 360px;
+      margin-top: 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-links a, .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover, .footer-links button:hover { color: var(--text); }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
       font-size: 12.5px;
+      color: var(--text-dim);
     }
 
-    footer strong {
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    .footer-address {
-      margin-top: 6px;
-      font-size: 12px;
-      opacity: 0.85;
-    }
-
-    /* Toast */
+    /* Toast Notification */
     .toast {
       position: fixed;
       left: 50%;
       bottom: 24px;
       transform: translateX(-50%) translateY(90px);
-      background: #1E293B;
+      background: #0F172A;
       color: #F8FAFC;
-      border: 1px solid var(--border-strong);
-      padding: 12px 18px;
+      border: 1px solid var(--border-hover);
+      padding: 12px 20px;
       border-radius: 12px;
       font-size: 13.5px;
       font-weight: 600;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
       opacity: 0;
       pointer-events: none;
       transition: transform 0.25s ease, opacity 0.25s ease;
       z-index: 100;
-      white-space: nowrap;
       max-width: calc(100vw - 32px);
-      overflow: hidden;
-      text-overflow: ellipsis;
+      text-align: center;
     }
 
     .toast.show {
@@ -500,226 +925,533 @@
       opacity: 1;
     }
 
-    /* Mobile Adjustments */
-    @media (max-width: 580px) {
-      .hero { padding: 38px 0 28px; }
-      .bento { grid-template-columns: 1fr; }
-      .download-card { padding: 20px 16px; }
-      .specs-grid { gap: 6px; }
-      .spec-value { font-size: 12px; }
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .nav-links, .status-pill { display: none; }
+      .capabilities-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 18px; }
+      .hero { padding: 44px 0 42px; }
+      .section { padding: 48px 0; }
+      .capabilities-grid,
+      .steps-grid,
+      .release-list,
+      .faq-grid,
+      .footer-grid { grid-template-columns: 1fr; }
+      .cta-box { flex-direction: column; }
+      .btn-download, .btn-outline { width: 100%; }
+      .brand-sub { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <nav class="topbar">
-      <div class="brand-tag">
-        <span class="brand-dot"></span>
-        <span>GVHS PORTAL</span>
-      </div>
-      <div class="version-chip">
-        <span class="pulse-dot"></span>
-        <span>v1.0.0 • Android</span>
-      </div>
-    </nav>
+  <!-- Top Release Ribbon -->
+  <div class="ribbon">
+    <span class="ribbon-badge">Release v1.1.0</span>
+    <span>50m Server-Enforced Geofencing, Excel (.xlsx) Exports, Holiday Engine &amp; OTA Live Updates are now live.</span>
+    <a href="#changelog">See what's new &rarr;</a>
+  </div>
 
-    <header class="hero">
-      <div class="school-eyebrow">Gyan Vikas Hindi High School • Digha, Airoli</div>
-      <h1>Gyan Vikas<br />Attendance Buddy</h1>
-      <p>Official staff attendance application with live GPS campus verification, selfie check-ins, and instant monthly reporting.</p>
+  <!-- Sticky MNC Navigation -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 18V6l8 6 8-6v12"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Midfield Mesh <span class="brand-divider">/</span> GVHS</span>
+          <span class="brand-sub">ENTERPRISE DISTRIBUTION</span>
+        </div>
+      </a>
 
-      <div class="download-card">
-        <div class="cta-group">
+      <ul class="nav-links">
+        <li><a href="#platform">Architecture</a></li>
+        <li><a href="#changelog">Release Notes</a></li>
+        <li><a href="#deployment">Install Guide</a></li>
+        <li><a href="#faq">Support</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>IN-MUM Operational</span>
+        </div>
+        <a href="https://github.com/aditeya-chelsea/gvhs-attendance-app/releases/latest/download/GyanVikasAttendanceBuddyV1.1.apk" class="nav-cta js-apk-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Get APK
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span>Gyan Vikas Hindi High School • Digha, Airoli</span>
+        </div>
+        <h1>Gyan Vikas<br />Attendance Buddy</h1>
+        <p class="hero-lead">
+          Enterprise staff attendance platform built by <strong>Midfield Mesh</strong>. Engineered with database-level 50m geofence enforcement, live selfie verification, holiday scheduling, and one-tap Excel &amp; PDF payroll reporting.
+        </p>
+
+        <div class="cta-box">
           <a
-            id="downloadBtn"
-            class="btn-primary"
-            href="https://github.com/aditeya-chelsea/gvhs-attendance-app/releases/latest/download/GyanVikasAttendanceBuddy.apk"
+            id="primaryDownloadBtn"
+            class="btn-download js-apk-link"
+            href="https://github.com/aditeya-chelsea/gvhs-attendance-app/releases/latest/download/GyanVikasAttendanceBuddyV1.1.apk"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            Download Android APK
+            <span id="downloadBtnLabel">Download Android APK (v1.1.0)</span>
           </a>
 
-          <div class="secondary-actions">
-            <a href="#install-guide" class="btn-secondary">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
-              </svg>
-              Install Guide
-            </a>
-            <button id="copyLinkBtn" type="button" class="btn-secondary">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-              Share Portal Link
-            </button>
-          </div>
+          <button id="copyUrlBtn" type="button" class="btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Share Portal Link
+          </button>
         </div>
 
-        <div class="specs-grid">
-          <div class="spec-item">
-            <div class="spec-label">Platform</div>
-            <div class="spec-value">Android 8.0+</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-label">Package</div>
-            <div class="spec-value">Direct APK</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-label">Access</div>
-            <div class="spec-value">Staff &amp; Admin</div>
-          </div>
+        <div class="meta-strip">
+          <div class="meta-chip">Version <code id="metaVersion">v1.1.0</code></div>
+          <div class="meta-chip">Size <code id="metaSize">Direct APK</code></div>
+          <div class="meta-chip">OS <code>Android 8.0+</code></div>
+          <div class="meta-chip">Updates <code>OTA Enabled</code></div>
         </div>
       </div>
-    </header>
 
-    <section class="section">
-      <div class="section-header">
-        <div class="section-kicker">Core Capabilities</div>
-        <h2 class="section-title">Built for Daily School Operations</h2>
+      <!-- Release Manifest Card -->
+      <aside class="manifest-card" aria-label="Verified Release Manifest">
+        <div class="manifest-header">
+          <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="manifest-title">release-manifest.json</span>
+        </div>
+
+        <div class="manifest-body">
+          <div class="release-banner">
+            <div class="release-banner-left">
+              <div class="shield-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Signed Production Build</h3>
+                <p id="manifestStatus">Verified • GitHub Releases CDN</p>
+              </div>
+            </div>
+          </div>
+
+          <table class="spec-table">
+            <tr>
+              <td>Release Tag</td>
+              <td id="specTag">v1.1.0</td>
+            </tr>
+            <tr>
+              <td>Binary File</td>
+              <td id="specFile">GyanVikasAttendanceBuddyV1.1.apk</td>
+            </tr>
+            <tr>
+              <td>Geofence Policy</td>
+              <td>50m Strict (SQL Trigger)</td>
+            </tr>
+            <tr>
+              <td>Workweek Model</td>
+              <td>Mon–Sat • Holiday Aware</td>
+            </tr>
+            <tr>
+              <td>Export Formats</td>
+              <td>Excel (.xlsx) &amp; PDF</td>
+            </tr>
+            <tr>
+              <td>Update Channel</td>
+              <td>In-App OTA (expo-updates)</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="manifest-footer">
+          <span>REGION: NAVI MUMBAI</span>
+          <span class="cdn-tag" id="specUpdated">TLS 1.3 SECURED</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Telemetry Strip -->
+  <section class="trust-strip" aria-label="Key Platform Metrics">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <span class="trust-metric">50m</span>
+        <span class="trust-label">Server-side campus geofence enforcement</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-metric">Mon–Sat</span>
+        <span class="trust-label">Working schedule with Sunday-only off</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-metric">.XLSX &amp; PDF</span>
+        <span class="trust-label">Instant multi-sheet &amp; WhatsApp reports</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-metric">Zero-Touch</span>
+        <span class="trust-label">Over-the-air in-app patches after v1.1.0</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform Architecture Section -->
+  <section id="platform" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Enterprise Architecture</div>
+        <h2>Precision Controls for Daily School Operations</h2>
+        <p>Every check-in is validated against real GPS coordinates, live front-camera capture, and authoritative server clocks before touching the attendance ledger.</p>
       </div>
 
-      <div class="bento">
-        <article class="feature-card">
-          <div class="icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <div class="capabilities-grid">
+        <article class="cap-card">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
             </svg>
           </div>
-          <h3>Campus Geofencing</h3>
-          <p>Automatically verifies exact distance from campus and flags any check-in taken outside the school boundary.</p>
+          <h3>Strict 50m Geofence Guard</h3>
+          <p>Enforced both in the mobile UI and via PostgreSQL database triggers—punches outside the 50m school boundary are rejected and excluded from counts.</p>
         </article>
 
-        <article class="feature-card">
-          <div class="icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <article class="cap-card">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
             </svg>
           </div>
-          <h3>Live Selfie Verification</h3>
-          <p>Front-camera live capture with authoritative server timestamps—no gallery uploads or manual edits.</p>
+          <h3>Live Selfie &amp; Server Clock</h3>
+          <p>Hardware front-camera capture eliminates gallery spoofing while Supabase assigns tamper-proof server timestamps to every IN and OUT record.</p>
         </article>
 
-        <article class="feature-card">
-          <div class="icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <article class="cap-card">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <h3>Excel (.xlsx) &amp; PDF Exports</h3>
+          <p>Export daily logs, individual teacher sheets, or full-school monthly summaries with Teacher ID, Name, Date, In/Out Time, Batch, and Attendance %.</p>
+        </article>
+
+        <article class="cap-card">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <h3>Admin Holiday Manager</h3>
+          <p>Mark single-day holidays or multi-day festival breaks like Diwali directly in Settings so attendance percentages stay accurate with zero false absences.</p>
+        </article>
+
+        <article class="cap-card">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
             </svg>
           </div>
           <h3>Morning &amp; Afternoon Batches</h3>
-          <p>Supports separate shift schedules with custom entry cutoff times tailored for every individual teacher.</p>
+          <p>Dedicated shift cutoffs tailored per teacher with Saturday counted as a regular working day and Sunday automatically handled as Weekly Off.</p>
         </article>
 
-        <article class="feature-card">
-          <div class="icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        <article class="cap-card">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
             </svg>
           </div>
-          <h3>One-Tap PDF Reports</h3>
-          <p>Generate individual and full-staff monthly attendance sheets ready to share directly on WhatsApp.</p>
+          <h3>Direct In-App OTA Updates</h3>
+          <p>Built on Expo Updates—once v1.1.0 is installed, future improvements download automatically inside the app with a one-tap restart prompt.</p>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="install-guide" class="section">
-      <div class="section-header">
-        <div class="section-kicker">Setup Instructions</div>
-        <h2 class="section-title">How to Install on Android</h2>
+  <!-- Interactive Changelog -->
+  <section id="changelog" class="section" style="padding-top: 12px;">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Release History</div>
+        <h2>What's Inside Each Build</h2>
+        <p>Installing v1.1.0 upgrades seamlessly over v1.0.0 without uninstalling or wiping existing records.</p>
       </div>
 
-      <div class="steps-list">
-        <div class="step-card">
-          <div class="step-num">01</div>
-          <div class="step-body">
-            <h3>Download the APK File</h3>
-            <p>Tap <strong>Download Android APK</strong> above. If Chrome asks whether you want to keep the file, tap <strong>Download anyway</strong>.</p>
+      <div class="changelog-shell">
+        <div class="tab-bar">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" type="button" data-tab="v110" role="tab" aria-selected="true">v1.1.0 (Latest)</button>
+            <button class="tab-btn" type="button" data-tab="v100" role="tab" aria-selected="false">v1.0.0 (Initial)</button>
           </div>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted);">Android Signed Universal APK</span>
         </div>
 
-        <div class="step-card">
-          <div class="step-num">02</div>
-          <div class="step-body">
-            <h3>Allow Chrome Installation Once</h3>
-            <p>Tap the downloaded file from your notification bar. If prompted, open Settings and enable <strong>Allow from this source</strong> for Chrome.</p>
-          </div>
+        <div id="tab-v110" class="tab-panel active">
+          <ul class="release-list">
+            <li><span class="tag-pill tag-sec">Security</span><span>Strict <strong>50m campus geofence</strong> enforced on both the app and Supabase PostgreSQL triggers.</span></li>
+            <li><span class="tag-pill tag-new">Export</span><span>Native <strong>Excel (.xlsx) workbook exports</strong> across Today, Individual, and Compare All screens.</span></li>
+            <li><span class="tag-pill tag-new">Calendar</span><span><strong>Admin Holiday Manager</strong> for single and multi-day festivals (e.g., Diwali) with zero impact on percentages.</span></li>
+            <li><span class="tag-pill tag-core">Schedule</span><span>Updated working-day engine: <strong>Saturday is a working day</strong>; only Sunday is marked Weekly Off.</span></li>
+            <li><span class="tag-pill tag-new">OTA</span><span>Integrated <strong>Over-The-Air in-app updates</strong> + manual <em>Check for App Update</em> control in Admin Settings.</span></li>
+            <li><span class="tag-pill tag-core">Upgrade</span><span>Bumped Android <code>versionCode</code> to 2 for seamless in-place upgrades over v1.0.0.</span></li>
+          </ul>
         </div>
 
-        <div class="step-card">
-          <div class="step-num">03</div>
-          <div class="step-body">
-            <h3>Bypass Play Protect Notice</h3>
-            <p>Since this is a private school app not listed on the Play Store, tap <strong>More details → Install anyway</strong> if Google Play Protect asks.</p>
-          </div>
-        </div>
-
-        <div class="step-card">
-          <div class="step-num">04</div>
-          <div class="step-body">
-            <h3>Grant Camera &amp; Precise Location</h3>
-            <p>Open the app, log in with your assigned credentials, and allow <strong>Camera</strong> and <strong>Precise Location</strong> while using the app.</p>
-          </div>
+        <div id="tab-v100" class="tab-panel">
+          <ul class="release-list">
+            <li><span class="tag-pill tag-core">Launch</span><span>Initial Android release for Gyan Vikas Hindi High School teachers and administration.</span></li>
+            <li><span class="tag-pill tag-sec">Auth</span><span>Role-based login for Teachers and Admin backed by Supabase Row-Level Security (RLS).</span></li>
+            <li><span class="tag-pill tag-core">Verify</span><span>Front-camera live selfie check-in and check-out with GPS campus distance verification.</span></li>
+            <li><span class="tag-pill tag-core">Reports</span><span>One-tap monthly PDF attendance reports formatted for direct WhatsApp sharing.</span></li>
+          </ul>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section">
-      <div class="section-header">
-        <div class="section-kicker">Quick Help</div>
-        <h2 class="section-title">Common Questions</h2>
+  <!-- Deployment Guide -->
+  <section id="deployment" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Device Onboarding</div>
+        <h2>4-Step Android Installation Guide</h2>
+        <p>Because this is a private internal school package distributed outside the public Play Store, Android requires one-time permission during first install.</p>
       </div>
 
-      <div class="faq-list">
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-index">STEP 01</span>
+          <h3>Download Package</h3>
+          <p>Tap <strong>Download Android APK</strong> above. If Chrome shows a confirmation banner, select <strong>Download anyway</strong>.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-index">STEP 02</span>
+          <h3>Allow Browser Install</h3>
+          <p>Open the downloaded file from your notification shade and enable <strong>Allow from this source</strong> for Chrome once.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-index">STEP 03</span>
+          <h3>Confirm Play Protect</h3>
+          <p>If Google Play Protect displays an unrecognized-app dialog, tap <strong>More details &rarr; Install anyway</strong>.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-index">STEP 04</span>
+          <h3>Sign In &amp; Enable GPS</h3>
+          <p>Log in using your Teacher ID and PIN, then grant <strong>Camera</strong> and <strong>Precise Location</strong> while using the app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section" style="padding-top: 12px;">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Staff Support</div>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-grid">
         <details>
-          <summary>Why does Android show a warning during installation?</summary>
-          <p>Android displays that standard alert for every private APK installed outside the Google Play Store. This build is exclusively compiled and signed for Gyan Vikas Hindi High School staff.</p>
+          <summary>Do I need to uninstall v1.0.0 before installing v1.1.0?</summary>
+          <p>No. Download and tap the v1.1.0 APK directly—Android recognizes the same digital signature and updates the existing app cleanly.</p>
         </details>
 
         <details>
-          <summary>How do I update the app when a new version is released?</summary>
-          <p>Simply reopen this page and tap Download Android APK again. Installing the newer file updates the app automatically without deleting your records.</p>
+          <summary>Why won't the app let me punch in outside school?</summary>
+          <p>Starting in v1.1.0, attendance is strictly restricted to within 50 meters of the school campus. Move inside campus and wait 3–5 seconds for GPS accuracy to stabilize.</p>
         </details>
 
         <details>
-          <summary>What if GPS accuracy is slow indoors?</summary>
-          <p>Make sure phone Location (GPS) is turned ON and wait 3–5 seconds on the check-in screen until the signal indicator turns green before capturing your selfie.</p>
+          <summary>How will future app updates work after v1.1.0?</summary>
+          <p>Most updates will now download automatically inside the app and prompt you to tap "Restart Now"—no need to return to this website unless a major new APK is announced.</p>
+        </details>
+
+        <details>
+          <summary>Do school holidays like Diwali reduce my attendance percentage?</summary>
+          <p>No. Sundays and any school holidays entered by Administration are excluded from total working days and are never counted as absences.</p>
         </details>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <footer>
-      <div><strong>Gyan Vikas Hindi High School</strong> — Internal Staff Distribution Portal</div>
-      <div class="footer-address">MSEB Staff Colony, TTC Industrial Area, Digha, Airoli, Navi Mumbai 400708</div>
-    </footer>
-  </div>
+  <!-- MNC Enterprise Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 18V6l8 6 8-6v12"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name">Midfield Mesh Technologies</span>
+              <span class="brand-sub">IN COLLABORATION WITH GVHS</span>
+            </div>
+          </div>
+          <p>
+            Official private Android distribution portal for <strong>Gyan Vikas Hindi High School</strong>, MSEB Staff Colony, TTC Industrial Area, Digha, Airoli, Navi Mumbai 400708.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Distribution</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/aditeya-chelsea/gvhs-attendance-app/releases/latest/download/GyanVikasAttendanceBuddyV1.1.apk" class="js-apk-link">Download Latest APK</a></li>
+            <li><a href="#changelog">Release Notes (v1.1.0)</a></li>
+            <li><a href="#deployment">Android Setup Guide</a></li>
+            <li><a href="#faq">Troubleshooting FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Actions</h4>
+          <ul class="footer-links">
+            <li><button type="button" id="footerCopyBtn">Copy WhatsApp Portal Link</button></li>
+            <li><a href="https://github.com/aditeya-chelsea/gvhs-attendance-app/releases" target="_blank" rel="noopener noreferrer">All GitHub Releases</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Midfield Mesh &bull; Engineered by Aditeya Yadav. Strictly for authorized Gyan Vikas Hindi High School staff.</span>
+        <span style="font-family: 'JetBrains Mono', monospace;">BUILD TRACK: PRODUCTION-ANDROID</span>
+      </div>
+    </div>
+  </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const toast = document.getElementById("toast");
+    const REPO = "aditeya-chelsea/gvhs-attendance-app";
+    const FALLBACK_APK_URL = "https://github.com/aditeya-chelsea/gvhs-attendance-app/releases/latest/download/GyanVikasAttendanceBuddyV1.1.apk";
+
+    const toastEl = document.getElementById("toast");
     let toastTimer;
 
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3400);
     }
 
-    document.getElementById("downloadBtn").addEventListener("click", () => {
-      showToast("Download started — check your notification bar");
+    // Automatically resolve the exact latest APK asset from GitHub Releases (prevents 404 filename mismatches)
+    async function hydrateLatestRelease() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+          headers: { Accept: "application/vnd.github+json" }
+        });
+        if (!res.ok) return;
+        const release = await res.json();
+        const assets = Array.isArray(release.assets) ? release.assets : [];
+        const apkAsset = assets.find((a) => a.name.toLowerCase().endsWith(".apk")) || assets[0];
+
+        const tag = release.tag_name || "v1.1.0";
+        document.getElementById("metaVersion").textContent = tag;
+        document.getElementById("specTag").textContent = tag;
+        document.getElementById("downloadBtnLabel").textContent = `Download Android APK (${tag})`;
+
+        if (apkAsset && apkAsset.browser_download_url) {
+          document.querySelectorAll(".js-apk-link").forEach((el) => {
+            el.setAttribute("href", apkAsset.browser_download_url);
+          });
+
+          const mb = (apkAsset.size / (1024 * 1024)).toFixed(1);
+          document.getElementById("metaSize").textContent = `${mb} MB`;
+          document.getElementById("specFile").textContent = apkAsset.name;
+          document.getElementById("manifestStatus").textContent = `Live Asset • ${mb} MB Verified`;
+        }
+
+        if (release.published_at) {
+          const dt = new Date(release.published_at).toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+          });
+          document.getElementById("specUpdated").textContent = `PUBLISHED ${dt.toUpperCase()}`;
+        }
+      } catch {
+        // Fallback URL remains active seamlessly
+        document.querySelectorAll(".js-apk-link").forEach((el) => {
+          if (!el.getAttribute("href")) el.setAttribute("href", FALLBACK_APK_URL);
+        });
+      }
+    }
+
+    hydrateLatestRelease();
+
+    // Download toast feedback
+    document.querySelectorAll(".js-apk-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        showToast("Download started — open the APK from your notification bar once finished.");
+      });
     });
 
-    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+    // Share / Copy Portal URL
+    async function copyPortalUrl() {
+      const shareData = {
+        title: "Gyan Vikas Attendance Buddy (Android)",
+        text: "Download the official Gyan Vikas Hindi High School Attendance App:",
+        url: window.location.href
+      };
+      if (navigator.share && /Android|iPhone/i.test(navigator.userAgent)) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch {}
+      }
       try {
         await navigator.clipboard.writeText(window.location.href);
-        showToast("Portal link copied — ready to paste on WhatsApp");
+        showToast("Portal link copied — ready to paste in WhatsApp.");
       } catch {
-        showToast("Copy the URL directly from your browser bar");
+        showToast("Copy the link directly from your browser address bar.");
       }
+    }
+
+    document.getElementById("copyUrlBtn").addEventListener("click", copyPortalUrl);
+    document.getElementById("footerCopyBtn").addEventListener("click", copyPortalUrl);
+
+    // Changelog Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
     });
   </script>
 </body>
